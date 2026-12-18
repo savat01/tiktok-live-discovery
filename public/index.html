@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1e3c72">
+  <title>TikTok Live — tiktok-live-discovery</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js"></script>
+  <script defer src="/script.js"></script>
+</head>
+<body>
+<div class="app-wrapper">
+  <header class="app-header">
+    <div>
+      <h1>🎬 TikTok Live —tiktok-live-discovery</h1>
+      <p class="hint">tiktok-live-discovery</p>
+    </div>
+    <span class="header-status"><i></i>tiktok-live-discovery</span>
+  </header>
+
+  <div class="app-layout">
+    <aside class="column-right">
+      <section class="panel streams-panel">
+        <div class="streams-header">
+          <div class="panel-header">
+            <h2> فئات البث المباشر</h2>
+            <span class="subtle">اختر فئة للاستكشاف</span>
+          </div>
+          <div class="categories-bar" id="categoriesBar">
+            <button type="button" class="btn-category active" data-category="gaming" aria-pressed="true">🎮 Gaming</button>
+            <button type="button" class="btn-category" data-category="lifestyle" aria-pressed="false">🌟 Lifestyle</button>
+            <button type="button" class="btn-category" data-category="chatting" aria-pressed="false">💬 Chatting</button>
+            <button type="button" class="btn-category" data-category="outdoor" aria-pressed="false">🏕️ Outdoor</button>
+            <button type="button" class="btn-category" data-category="talent" aria-pressed="false">🎭 Talent</button>
+            <button type="button" class="btn-category" data-category="fashion" aria-pressed="false">👗 Fashion</button>
+          </div>
+          <div class="filter-bar">
+            <label for="minViewersSelect">الحد الأدنى للمشاهدين</label>
+            <select id="minViewersSelect">
+              <option value="0" selected>الكل</option>
+              <option value="100">100+</option>
+              <option value="500">500+</option>
+              <option value="1000">1,000+</option>
+              <option value="5000">5,000+</option>
+              <option value="10000">10,000+</option>
+            </select>
+            <button id="loadStreamsBtn" class="btn-load" type="button">🔄 تحديث</button>
+          </div>
+          <p id="resultSummary" class="result-summary" aria-live="polite"></p>
+        </div>
+        <div class="streams-body">
+          <div id="streamsLoader" class="streams-loader hidden"><span class="spinner"></span> جار فحص البثوث وتحميل النتائج...</div>
+          <div id="streamsError" class="streams-error hidden" role="alert"></div>
+          <div id="streamsGrid" class="streams-grid hidden"></div>
+          <div id="streamsEmpty" class="streams-empty hidden">لم يتم العثور على بثوث مطابقة. جرّب فئة أخرى أو خفّض الحد الأدنى للمشاهدين.</div>
+        </div>
+      </section>
+    </aside>
+
+    <main class="column-left">
+      <section class="panel manual-panel">
+        <div class="panel-header"><h2>🔗 البحث باسم المستخدم</h2><span class="subtle">اختياري</span></div>
+        <div class="input-group">
+          <input type="text" id="manualUsername" placeholder="@username" autocomplete="off" spellcheck="false">
+          <button id="manualLoadBtn" type="button">استخراج البث</button>
+        </div>
+      </section>
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+      <section id="playerContainer" class="panel player hidden">
+        <div class="panel-header">
+          <div><h2>▶️ مشغل البث</h2><p id="playerInfo" class="player-info"></p></div>
+          <span class="player-live">LIVE</span>
+        </div>
+        <video id="video" controls playsinline autoplay></video>
+        <div class="player-controls">
+          <button id="reloadStreamBtn" class="btn-secondary btn-sm" type="button">🔄 إعادة استخراج</button>
+          <button id="openTikTokBtn" class="btn-sm" type="button">↗ فتح في TikTok</button>
+          <button id="stopStreamBtn" class="btn-danger btn-sm" type="button">■ إيقاف</button>
+        </div>
+      </section>
+      <section class="panel tips-panel">
+        <h2>💡 ملاحظات الاستخدام</h2>
+        <ul>
+          <li>يمكن أن تختلف النتائج حسب البيانات التي تعرضها صفحة الفئة في TikTok.</li>
+          <li>عدد المشاهدين غير المتاح لا يدخل في الفلاتر التي تتطلب حدا أدنى.</li>
+          <li>اضغط «تحديث» لتجاوز الذاكرة المؤقتة وإعادة فحص الفئة.</li>
+          <li>استخدم الأداة فقط مع البثوث التي تملك حق الوصول إليها.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <footer class="footer-note">TikTok Live Discovery • تعمل الواجهة محليا عبر خادم Node.js على Windows</footer>
+</div>
+</body>
+</html>
